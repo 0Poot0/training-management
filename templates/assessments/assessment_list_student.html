@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}My Assessments - Training Centre{% endblock %}
+{% block content %}
+<h2 class="fw-bold mb-4">My Assessments</h2>
+
+<div class="row">
+    {% for assessment in assessments %}
+    <div class="col-md-6 mb-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h5 class="card-title">{{ assessment.title }}</h5>
+                <p class="card-text">
+                    <strong>Course:</strong> {{ assessment.course.name }}<br>
+                    <strong>Type:</strong> 
+                    <span class="badge {% if assessment.assessment_type == 'mcq' %}bg-primary{% else %}bg-info{% endif %}">
+                        {{ assessment.get_assessment_type_display }}
+                    </span><br>
+                    <strong>Due Date:</strong> {{ assessment.due_date|date:"M d, Y H:i" }}
+                </p>
+                {% if assessment.is_submitted %}
+                <span class="badge bg-success mb-2">Submitted</span><br>
+                {% endif %}
+                <a href="{% url 'student_take_assessment' assessment.id %}" 
+                   class="btn {% if assessment.is_submitted %}btn-secondary{% else %}btn-primary{% endif %}">
+                    {% if assessment.is_submitted %}View Details{% else %}Take Assessment{% endif %}
+                </a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <div class="alert alert-info" role="alert">
+            No assessments available at the moment.
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
+

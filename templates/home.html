@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Home - Training Centre{% endblock %}
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h2 class="mb-4 fw-bold">Welcome to Training Centre</h2>
+        <p class="lead">A comprehensive platform for managing training courses, enrollment, batches, assessments, and certifications.</p>
+        
+        <div class="row mt-5">
+            <div class="col-md-4 mb-4">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">Browse Courses</h5>
+                        <p class="card-text">Explore our wide range of training courses designed to enhance your skills.</p>
+                        <a href="{% url 'course_list' %}" class="btn btn-primary">View Courses</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">Student Registration</h5>
+                        <p class="card-text">Join as a student and start your learning journey with us.</p>
+                        <a href="{% url 'register_student' %}" class="btn btn-primary">Register as Student</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">Instructor Registration</h5>
+                        <p class="card-text">Share your expertise by becoming an instructor.</p>
+                        <a href="{% url 'register_instructor' %}" class="btn btn-success">Register as Instructor</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

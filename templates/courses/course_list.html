@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Courses - Training Centre{% endblock %}
+{% block content %}
+<h2 class="mb-4 fw-bold">Available Courses</h2>
+<div class="container">
+    <div class="row">
+        {% for course in courses %}
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="card-title">{{ course.name }}</h5>
+                    <p class="card-text">
+                        <strong>Duration:</strong> {{ course.duration_in_weeks }} weeks<br>
+                        <strong>Fees:</strong> ${{ course.fees }}
+                    </p>
+                    <a href="{{ course.get_absolute_url }}" class="btn btn-primary">View Details</a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <p class="text-muted">No courses available at the moment.</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
+

@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Pending Enrollments - Training Centre{% endblock %}
+{% block content %}
+<div class="card p-4 shadow-sm">
+    <h2 class="fw-bold mb-4">Pending Enrollments</h2>
+    
+    {% if enrollments or approved_without_certs %}
+    {% if enrollments %}
+    <h5 class="mb-3">Pending Enrollments</h5>
+    <div class="table-responsive mb-4">
+        <table class="table table-striped table-hover">
+            <thead>
+                <tr>
+                    <th>Student</th>
+                    <th>Course</th>
+                    <th>Applied At</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for enrollment in enrollments %}
+                <tr>
+                    <td>{{ enrollment.student.username }}</td>
+                    <td>{{ enrollment.course.name }}</td>
+                    <td>{{ enrollment.applied_at|date:"M d, Y H:i" }}</td>
+                    <td>
+                        <span class="badge bg-warning text-dark">{{ enrollment.get_status_display }}</span>
+                    </td>
+                    <td>
+                        <a href="{% url 'approve_enrollment' enrollment.id %}" class="btn btn-sm btn-success">Approve</a>
+                        <a href="{% url 'reject_enrollment' enrollment.id %}" class="btn btn-sm btn-danger">Reject</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% endif %}
+    
+    {% if approved_without_certs %}
+    <h5 class="mb-3">Approved Enrollments (Ready for Certificates)</h5>
+    <div class="table-responsive">
+        <table class="table table-striped table-hover">
+            <thead>
+                <tr>
+                    <th>Student</th>
+                    <th>Course</th>
+                    <th>Approved At</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for enrollment in approved_without_certs %}
+                <tr>
+                    <td>{{ enrollment.student.username }}</td>
+                    <td>{{ enrollment.course.name }}</td>
+                    <td>{{ enrollment.approved_at|date:"M d, Y H:i" }}</td>
+                    <td>
+                        <span class="badge bg-success">{{ enrollment.get_status_display }}</span>
+                    </td>
+                    <td>
+                        <a href="{% url 'admin_issue_certificate' enrollment.id %}" class="btn btn-sm btn-primary">Issue Certificate</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% endif %}
+    {% else %}
+    <div class="alert alert-info" role="alert">
+        No pending enrollments or approved enrollments ready for certificates at the moment.
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+

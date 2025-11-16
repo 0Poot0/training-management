@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Certificate - Training Centre{% endblock %}
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <div class="card shadow-sm p-4">
+                <h2 class="fw-bold mb-4">Certificate Details</h2>
+                
+                <div class="card border-primary mb-4">
+                    <div class="card-body">
+                        <h3 class="card-title text-center mb-4">Certificate of Completion</h3>
+                        
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <strong>Student Name:</strong>
+                            </div>
+                            <div class="col-md-6">
+                                {{ certificate.student.get_full_name|default:certificate.student.username }}
+                            </div>
+                        </div>
+                        
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <strong>Course:</strong>
+                            </div>
+                            <div class="col-md-6">
+                                {{ certificate.course.name }}
+                            </div>
+                        </div>
+                        
+                        {% if certificate.batch %}
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <strong>Batch:</strong>
+                            </div>
+                            <div class="col-md-6">
+                                {{ certificate.batch.name }}
+                            </div>
+                        </div>
+                        {% endif %}
+                        
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <strong>Issued Date:</strong>
+                            </div>
+                            <div class="col-md-6">
+                                {{ certificate.issued_date|date:"F d, Y" }}
+                            </div>
+                        </div>
+                        
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <strong>Certificate ID:</strong>
+                            </div>
+                            <div class="col-md-6">
+                                <code>{{ certificate.certificate_id }}</code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center">
+                    <a href="{% url 'certificate_download' certificate.certificate_id %}" class="btn btn-success btn-lg">
+                        <i class="bi bi-download"></i> Download PDF Certificate
+                    </a>
+                    <a href="{% url 'student_certificates' %}" class="btn btn-outline-secondary">Back to My Certificates</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}{{ course.name }} - Training Centre{% endblock %}
+{% block content %}
+<div class="card p-4 shadow-sm">
+    <h2 class="fw-bold mb-3">{{ course.name }}</h2>
+    
+    <div class="mb-3">
+        <h5>Description</h5>
+        <p>{{ course.description }}</p>
+    </div>
+    
+    <div class="mb-3">
+        <h5>Syllabus</h5>
+        <p>{{ course.syllabus|linebreaks }}</p>
+    </div>
+    
+    <div class="row mb-3">
+        <div class="col-md-6">
+            <strong>Duration:</strong> {{ course.duration_in_weeks }} weeks
+        </div>
+        <div class="col-md-6">
+            <strong>Fees:</strong> ${{ course.fees }}
+        </div>
+    </div>
+    
+    <div class="mt-4">
+        <a href="{% url 'apply_enrollment' course.slug %}" class="btn btn-primary">Enroll Now</a>
+        <a href="{% url 'course_list' %}" class="btn btn-outline-secondary">Back to Courses</a>
+    </div>
+</div>
+{% endblock %}
+

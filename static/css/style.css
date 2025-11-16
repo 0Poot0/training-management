@@ -1,0 +1,29 @@
+body {
+    background-color: #f8f9fa;
+}
+h1, h2, h3 {
+    font-family: Arial, sans-serif;
+}
+
+/* Dashboard Card Hover Animation */
+.dashboard-card {
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    border-radius: 8px;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-4px);
+    transition: 0.2s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+}
+
+.card-title {
+    font-weight: 600;
+}
+
+/* Clean section spacing */
+.card {
+    margin-bottom: 1.5rem;
+    border-radius: 8px;
+}
+

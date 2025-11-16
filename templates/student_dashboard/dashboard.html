@@ -1,0 +1,187 @@
+{% extends "base.html" %}
+{% block title %}Student Dashboard - Training Centre{% endblock %}
+{% block content %}
+<div class="container-fluid">
+    <h2 class="fw-bold mb-4">Welcome, {{ user.username }}</h2>
+    
+    <div class="row">
+        <!-- Left Column -->
+        <div class="col-md-8">
+            <!-- Enrollment Summary -->
+            <div class="card shadow-sm mb-4 dashboard-card">
+                <div class="card-body">
+                    <h4 class="card-title fw-bold mb-3">Enrollment Summary</h4>
+                    
+                    <div class="row mb-3">
+                        <div class="col-md-3">
+                            <div class="text-center p-3 bg-light rounded">
+                                <h5 class="mb-0">{{ total_enrollments }}</h5>
+                                <small class="text-muted">Total</small>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="text-center p-3 bg-success bg-opacity-10 rounded">
+                                <h5 class="mb-0 text-success">{{ approved_enrollments }}</h5>
+                                <small class="text-muted">Approved</small>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="text-center p-3 bg-warning bg-opacity-10 rounded">
+                                <h5 class="mb-0 text-warning">{{ pending_enrollments }}</h5>
+                                <small class="text-muted">Pending</small>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="text-center p-3 bg-danger bg-opacity-10 rounded">
+                                <h5 class="mb-0 text-danger">{{ rejected_enrollments }}</h5>
+                                <small class="text-muted">Rejected</small>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h6 class="mt-4 mb-3">Recent Enrollments</h6>
+                    {% if latest_enrollments %}
+                    <div class="table-responsive">
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Course</th>
+                                    <th>Status</th>
+                                    <th>Applied On</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for enrollment in latest_enrollments %}
+                                <tr>
+                                    <td>{{ enrollment.course.name }}</td>
+                                    <td>
+                                        {% if enrollment.status == 'approved' %}
+                                        <span class="badge bg-success">Approved</span>
+                                        {% elif enrollment.status == 'applied' %}
+                                        <span class="badge bg-warning text-dark">Applied</span>
+                                        {% elif enrollment.status == 'rejected' %}
+                                        <span class="badge bg-danger">Rejected</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>{{ enrollment.applied_at|date:"M d, Y" }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    <a href="{% url 'my_enrollments' %}" class="btn btn-sm btn-outline-primary">View All Enrollments</a>
+                    {% else %}
+                    <p class="text-muted">No enrollments yet. <a href="{% url 'course_list' %}">Browse courses</a> to get started.</p>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <!-- Upcoming Assessments -->
+            <div class="card shadow-sm mb-4 dashboard-card">
+                <div class="card-body">
+                    <h4 class="card-title fw-bold mb-3">Upcoming Assessments (Next 7 Days)</h4>
+                    {% if upcoming_assessments %}
+                    <div class="row">
+                        {% for assessment in upcoming_assessments %}
+                        <div class="col-md-6 mb-3">
+                            <div class="card border">
+                                <div class="card-body">
+                                    <h6 class="card-title">{{ assessment.title }}</h6>
+                                    <p class="card-text small mb-2">
+                                        <strong>Course:</strong> {{ assessment.course.name }}<br>
+                                        <strong>Due:</strong> {{ assessment.due_date|date:"M d, Y H:i" }}<br>
+                                        <strong>Type:</strong> 
+                                        <span class="badge {% if assessment.assessment_type == 'mcq' %}bg-primary{% else %}bg-info{% endif %}">
+                                            {{ assessment.get_assessment_type_display }}
+                                        </span>
+                                    </p>
+                                    <a href="{% url 'student_take_assessment' assessment.id %}" class="btn btn-sm btn-primary">Take Assessment</a>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <a href="{% url 'assessment_list_student' %}" class="btn btn-sm btn-outline-primary">View All Assessments</a>
+                    {% else %}
+                    <p class="text-muted">No upcoming assessments in the next 7 days.</p>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <!-- Recommended Courses -->
+            <div class="card shadow-sm mb-4 dashboard-card">
+                <div class="card-body">
+                    <h4 class="card-title fw-bold mb-3">Recommended Courses</h4>
+                    {% if recommended_courses %}
+                    <div class="row">
+                        {% for course in recommended_courses %}
+                        <div class="col-md-6 mb-3">
+                            <div class="card border">
+                                <div class="card-body">
+                                    <h6 class="card-title">{{ course.name }}</h6>
+                                    <p class="card-text small mb-2">
+                                        <strong>Duration:</strong> {{ course.duration_in_weeks }} weeks<br>
+                                        <strong>Fees:</strong> ${{ course.fees }}
+                                    </p>
+                                    <a href="{{ course.get_absolute_url }}" class="btn btn-sm btn-outline-primary">View Course</a>
+                                    <a href="{% url 'apply_enrollment' course.slug %}" class="btn btn-sm btn-primary">Enroll Now</a>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <a href="{% url 'course_list' %}" class="btn btn-sm btn-outline-primary">Browse All Courses</a>
+                    {% else %}
+                    <p class="text-muted">You're enrolled in all available courses! Great job!</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        
+        <!-- Right Column -->
+        <div class="col-md-4">
+            <!-- Certificates -->
+            <div class="card shadow-sm mb-4 dashboard-card">
+                <div class="card-body">
+                    <h4 class="card-title fw-bold mb-3">Recent Certificates</h4>
+                    {% if latest_certificates %}
+                    {% for certificate in latest_certificates %}
+                    <div class="card border mb-3">
+                        <div class="card-body">
+                            <h6 class="card-title">{{ certificate.course.name }}</h6>
+                            <p class="card-text small mb-2">
+                                <strong>Issued:</strong> {{ certificate.issued_date|date:"M d, Y" }}<br>
+                                <small class="text-muted">ID: {{ certificate.certificate_id }}</small>
+                            </p>
+                            <a href="{% url 'certificate_download' certificate.certificate_id %}" class="btn btn-sm btn-success">Download Certificate</a>
+                        </div>
+                    </div>
+                    {% endfor %}
+                    <a href="{% url 'student_certificates' %}" class="btn btn-sm btn-outline-primary w-100">View All Certificates</a>
+                    {% else %}
+                    <p class="text-muted">No certificates yet. Complete courses to earn certificates!</p>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <!-- Account Info -->
+            <div class="card shadow-sm dashboard-card">
+                <div class="card-body">
+                    <h4 class="card-title fw-bold mb-3">Account Information</h4>
+                    <p class="mb-2"><strong>Name:</strong> {{ profile_info.name }}</p>
+                    <p class="mb-2"><strong>Username:</strong> {{ profile_info.username }}</p>
+                    <p class="mb-2"><strong>Email:</strong> {{ profile_info.email }}</p>
+                    {% if profile_info.phone %}
+                    <p class="mb-2"><strong>Phone:</strong> {{ profile_info.phone }}</p>
+                    {% endif %}
+                    {% if profile_info.address %}
+                    <p class="mb-3"><strong>Address:</strong> {{ profile_info.address }}</p>
+                    {% endif %}
+                    <a href="{% url 'logout' %}" class="btn btn-sm btn-outline-danger w-100">Logout</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

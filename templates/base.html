@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Training Centre{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+  <div class="container">
+    <a class="navbar-brand" href="/">Training Centre</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link" href="/">Home</a>
+        </li>
+        {% if user.is_authenticated and not user.is_staff %}
+        <li class="nav-item">
+          <a class="nav-link {% if request.resolver_match.url_name == 'student_dashboard' %}active{% endif %}" href="/dashboard/student/">Student Dashboard</a>
+        </li>
+        {% endif %}
+        {% if user.is_staff %}
+        <li class="nav-item">
+          <a class="nav-link {% if request.resolver_match.url_name == 'instructor_dashboard' %}active{% endif %}" href="/dashboard/instructor/">Instructor Dashboard</a>
+        </li>
+        {% endif %}
+        <li class="nav-item">
+          <a class="nav-link" href="/courses/">Courses</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link {% if request.resolver_match.url_name == 'my_enrollments' %}active{% endif %}" href="/enrollment/my/">My Enrollments</a>
+        </li>
+        {% if user.is_staff %}
+        <li class="nav-item">
+          <a class="nav-link {% if request.resolver_match.url_name == 'pending_enrollments' %}active{% endif %}" href="/enrollment/admin/pending/">Manage Enrollments</a>
+        </li>
+        {% endif %}
+        <li class="nav-item">
+          <a class="nav-link" href="/batches/">Batches</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/assessments/student/">Assessments</a>
+        </li>
+        {% if user.is_staff %}
+        <li class="nav-item">
+          <a class="nav-link" href="/assessments/instructor/">Instructor Assessments</a>
+        </li>
+        {% endif %}
+        <li class="nav-item">
+          <a class="nav-link {% if request.resolver_match.url_name == 'student_certificates' or request.resolver_match.url_name == 'certificate_detail' %}active{% endif %}" href="/certificates/student/">My Certificates</a>
+        </li>
+        {% if user.is_staff %}
+        <li class="nav-item">
+          <a class="nav-link {% if request.resolver_match.url_name == 'pending_enrollments' %}active{% endif %}" href="/enrollment/admin/pending/">Issue Certificates</a>
+        </li>
+        {% endif %}
+        {% if user.is_authenticated %}
+        <li class="nav-item">
+          <span class="navbar-text text-light me-3">Welcome, {{ user.username }}</span>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/accounts/logout/">Logout</a>
+        </li>
+        {% else %}
+        <li class="nav-item">
+          <a class="nav-link" href="/accounts/login/">Login</a>
+        </li>
+        {% endif %}
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container my-4">
+    {% block content %}
+
+    {% endblock %}
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+

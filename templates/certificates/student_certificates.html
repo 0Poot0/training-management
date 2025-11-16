@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}My Certificates - Training Centre{% endblock %}
+{% block content %}
+<div class="card p-4 shadow-sm">
+    <h2 class="fw-bold mb-4">My Certificates</h2>
+    
+    {% if certificates %}
+    <div class="table-responsive">
+        <table class="table table-striped table-hover">
+            <thead>
+                <tr>
+                    <th>Course</th>
+                    <th>Issued Date</th>
+                    <th>Certificate ID</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for certificate in certificates %}
+                <tr>
+                    <td>{{ certificate.course.name }}</td>
+                    <td>{{ certificate.issued_date|date:"M d, Y" }}</td>
+                    <td><code>{{ certificate.certificate_id }}</code></td>
+                    <td>
+                        <a href="{% url 'certificate_detail' certificate.certificate_id %}" class="btn btn-sm btn-primary">View</a>
+                        <a href="{% url 'certificate_download' certificate.certificate_id %}" class="btn btn-sm btn-success">Download</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="alert alert-info" role="alert">
+        <h5>No certificates yet</h5>
+        <p class="mb-0">You don't have any certificates yet. Complete courses and get them approved to receive certificates.</p>
+    </div>
+    {% endif %}
+    
+    <div class="mt-4">
+        <a href="{% url 'course_list' %}" class="btn btn-primary">Browse Courses</a>
+        <a href="{% url 'home' %}" class="btn btn-outline-secondary">Go to Home</a>
+    </div>
+</div>
+{% endblock %}
+
